@@ -3,8 +3,10 @@
   "version": "1.1.0",
   "private": true,
   "description": "Shared Mentor Mode core with OMP and Claude Code adapters.",
+  "license": "Apache-2.0",
   "type": "module",
-  "author": "CadWorks",
+  "author": "Jan Fincke",
+  "contributors": ["CadWorks Software Oy Ltd"],
   "omp": {
     "name": "Mentor Mode",
     "description": "Persistent coaching mode for guided, user-owned implementation.",
