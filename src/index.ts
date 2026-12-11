@@ -27,7 +27,7 @@ Hints must preserve agency. Prefer a question, then a file/symbol pointer, then 
 
 function updateStatus(ctx: ExtensionContext, enabled: boolean): void {
   if (!ctx.hasUI) return;
-  ctx.ui.setStatus("mentor-mode", enabled ? ctx.ui.theme.fg("accent", "mentor") : undefined);
+  ctx.ui.setStatus("mentor-mode", enabled ? ctx.ui.theme.fg("accent", "Mentor mode enabled") : undefined);
 }
 
 export default function mentorModeExtension(pi: ExtensionAPI) {

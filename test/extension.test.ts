@@ -65,7 +65,7 @@ test("commands, context, status, and tool protection form one lifecycle", async 
 
   await commands.get("mentor")?.handler("on", commandCtx);
   expect(await readMentorState(statePath)).toBe(true);
-  expect(status.get("mentor-mode")).toBe("mentor");
+  expect(status.get("mentor-mode")).toBe("Mentor mode enabled");
   expect(notifications).toEqual([]);
 
   const injected = asRecord(await handlers.get("before_agent_start")?.({}, ctx), "before_agent_start result");

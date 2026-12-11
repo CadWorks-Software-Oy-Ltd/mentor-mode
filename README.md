@@ -2,6 +2,38 @@
 
 `omp-mentor-mode` is a first-class OMP extension for coaching a user through implementation without taking ownership of the patch.
 
+## Installation
+
+Install from GitHub for the current user:
+
+```sh
+omp plugin install https://github.com/cadworks-janfincke/omp-mentor-mode.git
+```
+
+Restart OMP, confirm the plugin is healthy, then enable mentor mode when needed:
+
+```sh
+omp plugin doctor omp-mentor-mode
+omp
+```
+
+In OMP, run:
+
+```text
+/mentor on
+/mentor status
+```
+
+Mentor mode starts off after installation. Its state persists for the active OMP profile, so use `/mentor off` when you want normal implementation access again.
+
+For local development, clone the repository and link it instead of installing the remote package:
+
+```sh
+git clone https://github.com/cadworks-janfincke/omp-mentor-mode.git
+cd omp-mentor-mode
+omp plugin link .
+```
+
 ## Commands
 
 - `/mentor on` — enable mentor mode for the current OMP profile.
