@@ -1,0 +1,19 @@
+{
+  "name": "omp-mentor-mode",
+  "version": "1.0.0",
+  "private": true,
+  "description": "First-class OMP coaching mode that protects product files while the user implements the work.",
+  "type": "module",
+  "omp": {
+    "name": "Mentor Mode",
+    "description": "Persistent coaching mode for guided, user-owned implementation.",
+    "extensions": ["./src/index.ts"]
+  },
+  "scripts": {
+    "test": "bun test",
+    "check": "bun test && bun build ./src/index.ts --target=bun --external=@oh-my-pi/pi-coding-agent --outdir=/tmp/omp-mentor-mode-build"
+  },
+  "peerDependencies": {
+    "@oh-my-pi/pi-coding-agent": ">=19.0.0"
+  }
+}
