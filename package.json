@@ -1,9 +1,10 @@
 {
   "name": "omp-mentor-mode",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "First-class OMP coaching mode that protects product files while the user implements the work.",
+  "description": "Shared Mentor Mode core with OMP and Claude Code adapters.",
   "type": "module",
+  "author": "CadWorks",
   "omp": {
     "name": "Mentor Mode",
     "description": "Persistent coaching mode for guided, user-owned implementation.",
@@ -11,7 +12,8 @@
   },
   "scripts": {
     "test": "bun test",
-    "check": "bun test && bun build ./src/index.ts --target=bun --external=@oh-my-pi/pi-coding-agent --outdir=/tmp/omp-mentor-mode-build"
+    "check": "bun test && bun build ./src/index.ts --target=bun --external=@oh-my-pi/pi-coding-agent --outdir=/tmp/omp-mentor-mode-build",
+    "check:claude": "claude plugin validate ."
   },
   "peerDependencies": {
     "@oh-my-pi/pi-coding-agent": ">=19.0.0"

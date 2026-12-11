@@ -4,7 +4,7 @@ import path from "node:path";
 import { mkdtemp, rm } from "node:fs/promises";
 import type { ExtensionAPI, ExtensionCommandContext, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 import mentorModeExtension from "../src/index";
-import { readMentorState } from "../src/state";
+import { readMentorState } from "../src/core/state.js";
 
 type RecordedHandler = (...args: unknown[]) => unknown;
 type RecordedCommand = { handler: (args: string, ctx: ExtensionCommandContext) => Promise<void> | void };

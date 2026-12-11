@@ -2,7 +2,8 @@ import { afterEach, expect, test } from "bun:test";
 import os from "node:os";
 import path from "node:path";
 import { mkdtemp, rm } from "node:fs/promises";
-import { mentorStatePath, readMentorState, writeMentorState } from "../src/state";
+import { ompStatePath } from "../src/adapters/omp";
+import { readMentorState, writeMentorState } from "../src/core/state.js";
 
 const temporaryDirectories: string[] = [];
 
@@ -12,7 +13,7 @@ afterEach(async () => {
 
 test("uses the active OMP profile for persistent state", () => {
   expect(
-    mentorStatePath({
+    ompStatePath({
       PI_CODING_AGENT_DIR: path.join(os.homedir(), ".omp", "profiles", "work", "agent"),
     }),
   ).toBe(path.join(os.homedir(), ".omp", "profiles", "work", "agent", "plugin-state", "omp-mentor-mode.json"));

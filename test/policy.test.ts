@@ -2,14 +2,14 @@ import { describe, expect, test } from "bun:test";
 import {
   MENTOR_TASK_CONTRACT,
   classifyShellCommand,
-  collectWorkspaceRoots,
-  enforceMentorToolCall,
+  collectOmpWorkspaceRoots,
+  decideMentorOperation,
   isPathWithin,
-  reviseTaskForMentor,
-} from "../src/policy";
+} from "../src/core/mentor.js";
+import { enforceOmpToolCall } from "../src/adapters/omp";
 
 const cwd = "C:\\Repo";
-const options = { cwd, roots: [cwd, "D:\\Shared"] };
+const options = { cwd, roots: [cwd, "D:\\Shared"], readOnlyAgents: ["scout", "reviewer", "security-reviewer"] };
 
 describe("workspace protection", () => {
   test("matches Windows workspace paths case-insensitively", () => {
@@ -17,8 +17,8 @@ describe("workspace protection", () => {
     expect(isPathWithin("C:\\Repository\\file.ts", "C:\\Repo", cwd)).toBe(false);
   });
 
-  test("collects --add-dir roots in either syntax", () => {
-    expect(collectWorkspaceRoots(cwd, ["omp", "--add-dir", "D:\\Shared", "--add-dir=E:\\Docs"])).toEqual([
+  test("collects OMP --add-dir roots in either syntax", () => {
+    expect(collectOmpWorkspaceRoots(cwd, ["omp", "--add-dir", "D:\\Shared", "--add-dir=E:\\Docs"])).toEqual([
       "C:\\Repo",
       "D:\\Shared",
       "E:\\Docs",
@@ -26,13 +26,12 @@ describe("workspace protection", () => {
   });
 
   test("blocks product writes but permits explicit paths outside the workspace", () => {
-    expect(enforceMentorToolCall("edit", { path: "src\\feature.ts" }, options)?.block).toBe(true);
-    expect(enforceMentorToolCall("write", { path: "C:\\Temp\\teaching-example.ts" }, options)).toBeUndefined();
+    expect(decideMentorOperation({ type: "write", tool: "edit", paths: ["src\\feature.ts"] }, options)).toMatchObject({ block: true });
+    expect(decideMentorOperation({ type: "write", tool: "write", paths: ["C:\\Temp\\teaching-example.ts"] }, options)).toEqual({ allow: true });
   });
 
   test("blocks mutations through tools that cannot expose a bounded path", () => {
-    expect(enforceMentorToolCall("eval", { code: "write_file('src/x.ts')" }, options)?.block).toBe(true);
-    expect(enforceMentorToolCall("computer", { action: "click" }, options)?.block).toBe(true);
+    expect(decideMentorOperation({ type: "opaque", tool: "eval" }, options)).toMatchObject({ block: true });
   });
 });
 
@@ -50,19 +49,19 @@ describe("shell policy", () => {
   });
 });
 
-describe("delegation policy", () => {
+describe("OMP delegation adapter", () => {
   test("adds the mentor contract to read-only delegation", () => {
-    const result = reviseTaskForMentor({
-      context: "# Goal\nInspect the parser.",
-      tasks: [{ agent: "scout", task: "Trace the parser callers." }],
-    });
-
-    expect(result.block).toBeUndefined();
-    expect(result.input?.context).toContain(MENTOR_TASK_CONTRACT);
+    const result = enforceOmpToolCall(
+      "task",
+      { context: "# Goal\nInspect the parser.", tasks: [{ agent: "scout", task: "Trace the parser callers." }] },
+      options,
+    );
+    expect(result?.block).toBeUndefined();
+    expect(result?.input?.context).toContain(MENTOR_TASK_CONTRACT);
   });
 
   test("blocks writable or unspecified task agents", () => {
-    expect(reviseTaskForMentor({ tasks: [{ task: "Fix it." }] }).block).toBe(true);
-    expect(reviseTaskForMentor({ tasks: [{ agent: "task", task: "Fix it." }] }).block).toBe(true);
+    expect(enforceOmpToolCall("task", { tasks: [{ task: "Fix it." }] }, options)?.block).toBe(true);
+    expect(enforceOmpToolCall("task", { tasks: [{ agent: "task", task: "Fix it." }] }, options)?.block).toBe(true);
   });
 });
